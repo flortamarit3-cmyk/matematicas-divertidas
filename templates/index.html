@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matemáticas Divertidas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>¡Matemáticas Divertidas!</h1>
+        <p>Aprende jugando con las cuatro operaciones básicas</p>
+    </header>
+
+    <main>
+        <h2>¡Vamos a practicar!</h2>
+
+        <form method="POST">
+            <label>Primer número:</label>
+            <input type="number" step="any" name="numero1" required>
+
+            <label>Segundo número:</label>
+            <input type="number" step="any" name="numero2" required>
+
+            <label>Selecciona una operación:</label>
+            <select name="operacion">
+                <option value="suma">Suma (+)</option>
+                <option value="resta">Resta (-)</option>
+                <option value="multiplicacion">Multiplicación (×)</option>
+                <option value="division">División (÷)</option>
+            </select>
+
+            <button type="submit">Calcular</button>
+        </form>
+
+        {% if resultado is not none %}
+            <h2>Resultado: {{ resultado }}</h2>
+        {% endif %}
+
+        {% if error %}
+            <p>{{ error }}</p>
+        {% endif %}
+    </main>
+
+</body>
+</html>
